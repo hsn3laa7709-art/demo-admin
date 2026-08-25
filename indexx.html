@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الموظف | بلاغات الصحة الإلكترونية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="employee">
+
+  <div class="app-container">
+
+    <!-- Header Section -->
+    <header class="glass-panel app-header">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>بلاغات الصحة الإلكترونية</h1>
+          <p>بوابة الخدمة المباشرة للموظفين</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Employee Portal: Part 1 & Part 2) -->
+      <nav class="nav-tabs">
+        <button class="tab-btn active" id="tabPart1" data-part="1">تقديم بلاغ جديد</button>
+        <button class="tab-btn" id="tabPart2" data-part="2">
+          <span>بلاغاتي والمتابعة</span>
+          <span class="badge-count" id="actionRequiredBadge" style="display: none;">1</span>
+        </button>
+      </nav>
+
+      <!-- User Badge -->
+      <div class="user-badge" id="currentUserDisplay">
+        <div class="user-avatar" id="userAvatar">س</div>
+        <div class="user-info">
+          <span class="user-name" id="userName">سارة العتيني</span>
+          <span class="user-role" id="userRole">تمريض الطوارئ</span>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Main Views Container -->
+
+    <!-- ==================== PART 1 VIEW: Submit Complaint ==================== -->
+    <main class="main-content-grid view-section" id="viewPart1">
+
+      <section class="glass-panel form-card">
+        <div class="card-header-title">
+          <div class="title-group">
+            <h2>تقديم بلاغ عطل تقني</h2>
+            <p>سجّل المشكلة لخدمتك وتوجيهها للدعم فوراً</p>
+          </div>
+          <span class="step-pill">الجزء الأول</span>
+        </div>
+
+        <form id="complaintForm" onsubmit="event.preventDefault();">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="employeeName">صاحب البلاغ</label>
+              <input type="text" id="employeeName" class="glass-input" value="سارة العتيني" readonly>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="departmentName">القسم</label>
+              <input type="text" id="departmentName" class="glass-input" value="التمريض - الطوارئ" readonly>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span>تصنيف العطل <span class="required-star">*</span></span>
+            </label>
+            <div class="category-grid">
+              <div class="category-card selected" data-category="printers">
+                <div class="category-icon-svg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                  </svg>
+                </div>
+                <span class="category-title"> وطابعات</span>
+              </div>
+              
+              <div class="category-card" data-category="network">
+                <div class="category-icon-svg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                  </svg>
+                </div>
+                <span class="category-title">شبكة وتوصيل</span>
+              </div>
+              <div class="category-card" data-category="access">
+                <div class="category-icon-svg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4">
+                    </path>
+                  </svg>
+                </div>
+                <span class="category-title">صلاحيات حساب</span>
+              </div>
+              <div class="category-card" data-category="hardware">
+                <div class="category-icon-svg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                  </svg>
+                </div>
+                <span class="category-title">أجهزة وملحقات</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="problemDescription">
+              <span>وصف المشكلة <span class="required-star">*</span></span>
+              <span id="charCount" style="color: var(--text-dim); font-size: 0.75rem;">0 / 500</span>
+            </label>
+            <textarea id="problemDescription" class="glass-textarea"
+              placeholder="اكتب المشكلة باختصار، مثال: توقف طباعة   المرضى في قسم الطوارئ..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span>درجة التأثير</span>
+            </label>
+            <div class="urgency-grid">
+              <div class="urgency-card" data-level="low">
+                <span class="tag-name">عادي</span>
+                <span class="tag-desc">محلول مؤقتاً</span>
+              </div>
+              <div class="urgency-card" data-level="medium">
+                <span class="tag-name">مؤثر</span>
+                <span class="tag-desc">تعطيل جزئي</span>
+              </div>
+              <div class="urgency-card selected" data-level="high">
+                <span class="tag-name">حرج</span>
+                <span class="tag-desc">توقف العمل</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span>إرفاق صورة (اختياري)</span>
+            </label>
+
+            <div class="dropzone-glass" id="dropzone">
+              <input type="file" id="fileInput" accept="image/*,.pdf" style="display: none;">
+              <div class="dropzone-icon-svg">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <div style="font-weight: 700; font-size: 0.85rem; color: #1e293b; margin-top: 4px;">إسقاط الملف هنا أو
+                استعراض</div>
+              <div style="color: var(--text-dim); font-size: 0.75rem; margin-top: 2px;">PNG, JPG, PDF (أقصى حد 5MB)
+              </div>
+            </div>
+
+            <div id="filePreview" class="file-preview-area" style="display: none;">
+              <div class="file-preview-info">
+                <img id="fileThumb" class="file-thumb" src="" alt="المرفق">
+                <div>
+                  <div id="fileName" style="font-size: 0.82rem; font-weight: 700; color: #0f172a;">filename.png</div>
+                  <div id="fileSize" style="font-size: 0.72rem; color: var(--text-dim);">1.2 MB</div>
+                </div>
+              </div>
+              <button type="button" class="remove-file-btn" id="removeFileBtn" title="حذف المرفق">✕</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px;">
+            <button type="submit" class="btn-submit-glass" id="submitBtn">
+              <span>رفع البلاغ</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <aside class="sidebar-panel">
+        <div class="glass-panel info-card">
+          <div class="info-card-header">
+            <span>هدف الخدمة</span>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.5; color: #475569; font-weight: 600; margin-bottom: 12px;">
+            "معالجة الأعطال التقنية بسرعة وشفافية."
+          </p>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <span class="feature-icon-bullet"></span>
+              <span>ربط آلي ببيانات الموظف</span>
+            </li>
+            <li class="feature-item">
+              <span class="feature-icon-bullet"></span>
+              <span>رقم مرجعي فوري</span>
+            </li>
+            <li class="feature-item">
+              <span class="feature-icon-bullet"></span>
+              <span>إرفاق الصور لتسريع الحل</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="glass-panel info-card">
+          <div class="info-card-header">
+            <span>عطل سريع </span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: 8px;">
+            اختر لتعبئة عطل سريعا :
+          </p>
+          <div class="preset-buttons">
+            <button class="btn-preset" onclick="loadPreset(1)">
+              <strong>طابعة الطوارئ</strong> (توقف طباعة ال )
+            </button>
+            <button class="btn-preset" onclick="loadPreset(2)">
+              <strong>نتائج المختبر</strong> (تعذر فتح الفحوصات)
+            </button>
+            <button class="btn-preset" onclick="loadPreset(3)">
+              <strong>صلاحيات الصيدلية</strong> (طلب دخول بالنظام)
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+
+    <!-- ==================== PART 2 VIEW: My Complaints & Tracking ==================== -->
+    <main class="view-section" id="viewPart2" style="display: none;">
+
+      <div id="complaintsListScreen">
+        <div class="summary-strip">
+          <div class="summary-card glass-panel">
+            <span class="summary-num" id="statTotal">0</span>
+            <span class="summary-lbl">إجمالي بلاغاتي</span>
+          </div>
+          <div class="summary-card glass-panel">
+            <span class="summary-num color-in-progress" id="statInProgress">0</span>
+            <span class="summary-lbl">قيد المعالجة</span>
+          </div>
+          <div class="summary-card glass-panel highlight-action">
+            <span class="summary-num color-waiting" id="statWaiting">0</span>
+            <span class="summary-lbl">بانتظار إفادتي</span>
+          </div>
+          <div class="summary-card glass-panel">
+            <span class="summary-num color-closed" id="statClosed">0</span>
+            <span class="summary-lbl">مغلق / تم الحل</span>
+          </div>
+        </div>
+
+        <div class="glass-panel list-toolbar-card">
+          <div class="toolbar-header">
+            <div>
+              <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a;">بلاغاتي</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">متابعة حالة البلاغات التي قمت
+                بإرسالها</p>
+            </div>
+            <button class="btn-primary-sm" onclick="switchTab('1')">
+              + رفع بلاغ جديد
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="searchInput" placeholder="ابحث برقم البلاغ أو عنوان المشكلة..."
+                class="search-input">
+            </div>
+
+            <div class="filter-pills">
+              <button class="filter-pill active" data-filter="ALL">الكل</button>
+              <button class="filter-pill" data-filter="IN_PROGRESS">قيد المعالجة</button>
+              <button class="filter-pill" data-filter="WAITING_FOR_EMPLOYEE">بانتظار إفادتي</button>
+              <button class="filter-pill" data-filter="RESOLVED">تم الحل</button>
+              <button class="filter-pill" data-filter="CLOSED">مغلق</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="complaints-cards-grid" id="complaintsCardsGrid"></div>
+      </div>
+
+      <div id="complaintDetailScreen" style="display: none;">
+        <button class="btn-back-link" id="backToListBtn">← العودة إلى بلاغاتي</button>
+        <div class="detail-layout-grid">
+          <div class="detail-main-column">
+            <div class="glass-panel detail-header-card">
+              <div class="detail-header-top">
+                <div>
+                  <span class="detail-ticket-id" id="detailTicketId">EHR-2026-00142</span>
+                  <h2 class="detail-title" id="detailTitle">توقف طباعة تعريف المرضى الجدد</h2>
+                </div>
+                <div class="detail-badges" id="detailHeaderBadges"></div>
+              </div>
+
+              <div class="detail-meta-grid">
+                <div class="meta-item"><span class="meta-label">القسم</span><span class="meta-val"
+                    id="detailDepartment">التمريض - الطوارئ</span></div>
+                <div class="meta-item"><span class="meta-label">صاحب البلاغ</span><span class="meta-val"
+                    id="detailEmployee">سارة العتيني</span></div>
+                <div class="meta-item"><span class="meta-label">تاريخ الإرسال</span><span class="meta-val"
+                    id="detailDate">9 أغسطس 2026</span></div>
+                <div class="meta-item"><span class="meta-label">الأولوية</span><span class="meta-val"
+                    id="detailPriority">حرج</span></div>
+              </div>
+            </div>
+
+            <div class="glass-panel action-required-panel" id="actionRequiredBox" style="display: none;"></div>
+
+            <div class="glass-panel timeline-card">
+              <h3 class="section-subtitle">سجل التحديثات (Timeline)</h3>
+              <div class="timeline-container" id="timelineContainer"></div>
+            </div>
+          </div>
+
+          <div class="detail-sidebar-column">
+            <div class="glass-panel info-card">
+              <div class="info-card-header">حالة البلاغ الحالية</div>
+              <div class="current-status-banner" id="statusBanner"></div>
+            </div>
+
+            <div class="glass-panel info-card">
+              <div class="info-card-header">وصف المشكلة الأصلي</div>
+              <p class="description-full-text" id="detailDescriptionText"></p>
+              <div id="detailAttachmentContainer" style="margin-top: 12px; display: none;">
+                <span class="meta-label">المرفق:</span>
+                <div class="attachment-preview-box" id="detailAttachmentBox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="glass-panel modal-card">
+      <div class="success-badge-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a;">تم رفع البلاغ بنجاح!</h2>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">
+        سيتم التعامل مع بلاغك حسب الأولوية.
+      </p>
+
+      <div class="ticket-display-box">
+        <div>
+          <div style="font-size: 0.75rem; color: var(--text-dim); text-align: right;">الرقم المرجعي:</div>
+          <div class="ticket-number" id="generatedTicketId">EHR-2026-00142</div>
+        </div>
+        <button class="btn-copy-ticket" id="copyTicketBtn">نسخ الرقم</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-submit-glass" style="flex: 1; padding: 11px; font-size: 0.9rem;"
+          onclick="closeModalAndReset()">
+          بلاغ جديد
+        </button>
+        <button class="btn-secondary-glass" onclick="goToMyTickets()">
+          متابعة بلاغاتي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>

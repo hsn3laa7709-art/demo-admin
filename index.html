@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الصحة الإلكترونية | الدعم والإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="admin">
+
+  <div class="app-container">
+
+    <!-- Header Section -->
+    <header class="glass-panel app-header">
+      <div class="brand-section">
+        <div class="brand-icon" style="background: linear-gradient(135deg, #0d9488, #0284c7);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>الصحة الإلكترونية — الإدارة والدعم</h1>
+          <p>بوابة المعالجة، والفرز الدوري، والتحليلات</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (IT Portal: Parts 3, 4 & 5) -->
+      <nav class="nav-tabs">
+        <button class="tab-btn active" id="tabPart3" data-part="3">
+          <span>إدارة البلاغات</span>
+          <span class="badge-count" id="itCriticalBadge" style="background: var(--accent-rose); display: none;">3</span>
+        </button>
+        <button class="tab-btn" id="tabPart4" data-part="4">
+          <span>الفرز والأولويات</span>
+          <span class="badge-count" id="triageEscalatedBadge"
+            style="background: var(--accent-amber); display: none;">3</span>
+        </button>
+        <button class="tab-btn" id="tabPart5" data-part="5">التقارير والتحليلات</button>
+      </nav>
+
+      <!-- User Badge -->
+      <div class="user-badge" id="currentUserDisplay">
+        <div class="user-avatar" id="userAvatar">أ</div>
+        <div class="user-info">
+          <span class="user-name" id="userName">أحمد محمد</span>
+          <span class="user-role" id="userRole">دعم الصحة الإلكترونية</span>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Main Views Container -->
+
+    <!-- ==================== PART 3 VIEW: Complaint Management ==================== -->
+    <main class="view-section" id="viewPart3">
+
+      <div id="itDashboardScreen">
+        <div class="summary-strip">
+          <div class="summary-card glass-panel">
+            <span class="summary-num" id="itStatTotal">24</span>
+            <span class="summary-lbl">إجمالي البلاغات المفتوحة</span>
+          </div>
+          <div class="summary-card glass-panel highlight-action">
+            <span class="summary-num color-waiting" id="itStatCritical">3</span>
+            <span class="summary-lbl">حرجة (تدخل فوري)</span>
+          </div>
+          <div class="summary-card glass-panel">
+            <span class="summary-num color-in-progress" id="itStatInProgress">11</span>
+            <span class="summary-lbl">قيد المعالجة بالفريق</span>
+          </div>
+          <div class="summary-card glass-panel">
+            <span class="summary-num color-closed" id="itStatOverdue">5</span>
+            <span class="summary-lbl">متأخرة (تجاوزت المدة)</span>
+          </div>
+        </div>
+
+        <div class="glass-panel attention-widget-card" id="attentionWidget">
+          <div class="widget-title-row">
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--accent-rose);">بلاغات تتطلب انتباهك الفوري
+            </h3>
+            <span class="step-pill"
+              style="background: rgba(225,29,72,0.1); border-color: rgba(225,29,72,0.3); color: var(--accent-rose);">تحتاج
+              إجراء سريع</span>
+          </div>
+          <div class="attention-items-grid" id="attentionItemsGrid"></div>
+        </div>
+
+        <div class="glass-panel list-toolbar-card" style="margin-top: 24px;">
+          <div class="toolbar-header">
+            <div>
+              <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a;">جميع البلاغات والمهام المدارة</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">جدول الفرز والمعالجة وتوزيع
+                المهام لقسم الصحة الإلكترونية</p>
+            </div>
+
+            <div class="role-switcher-box">
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-dim);">عرض كـ:</span>
+              <button class="btn-role-chip active" id="btnRoleStaff" onclick="switchUserRole('STAFF')">مسؤول الدعم
+                (أحمد)</button>
+              <button class="btn-role-chip" id="btnRoleManager" onclick="switchUserRole('MANAGER')">مدير القسم</button>
+            </div>
+          </div>
+
+          <div class="it-table-controls">
+            <div class="search-box" style="min-width: 240px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="itSearchInput" placeholder="ابحث برقم البلاغ، الموظف، القسم..."
+                class="search-input">
+            </div>
+
+            <div class="filter-dropdowns-group">
+              <select id="itFilterStatus" class="glass-select-sm">
+                <option value="ALL">جميع الحالات</option>
+                <option value="NEW">جديد</option>
+                <option value="RECEIVED">تم الاستلام</option>
+                <option value="IN_PROGRESS">قيد المعالجة</option>
+                <option value="WAITING_FOR_EMPLOYEE">بانتظار الإفادة</option>
+                <option value="RESOLVED">تم الحل</option>
+                <option value="CLOSED">مغلق</option>
+              </select>
+
+              <select id="itFilterPriority" class="glass-select-sm">
+                <option value="ALL">جميع الأولويات</option>
+                <option value="high">حرج</option>
+                <option value="medium">مؤثر</option>
+                <option value="low">عادي</option>
+              </select>
+
+              <select id="itFilterDepartment" class="glass-select-sm">
+                <option value="ALL">جميع الأقسام</option>
+                <option value="التمريض - الطوارئ">الطوارئ</option>
+                <option value="المختبر">المختبر</option>
+                <option value="الصيدلية">الصيدلية</option>
+                <option value="الإدارة">الإدارة</option>
+              </select>
+
+              <select id="itFilterAssignee" class="glass-select-sm">
+                <option value="ALL">جميع المسؤولين</option>
+                <option value="أحمد محمد">أحمد محمد</option>
+                <option value="محمد علي">محمد علي</option>
+                <option value="خالد العتيبي">خالد العتيبي</option>
+                <option value="UNASSIGNED">غير معين</option>
+              </select>
+
+              <select id="itSortBy" class="glass-select-sm" style="font-weight: 800; color: var(--primary-700);">
+                <option value="PRIORITY">ترتيب: الأولوية (الأعلى)</option>
+                <option value="DATE_DESC">ترتيب: الأحدث</option>
+                <option value="DATE_ASC">ترتيب: الأقدم</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrapper" style="margin-top: 16px;">
+            <table class="it-complaints-table">
+              <thead>
+                <tr>
+                  <th>رقم البلاغ</th>
+                  <th>عنوان المشكلة</th>
+                  <th>القسم والمرسل</th>
+                  <th>الحالة</th>
+                  <th>الأولوية</th>
+                  <th>التصنيف</th>
+                  <th>المسؤول</th>
+                  <th>العمر</th>
+                  <th>الإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="itComplaintsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-panel info-card" style="margin-top: 24px;" id="teamWorkloadCard">
+          <div class="info-card-header">توزيع العمل على الفريق (Team Workload)</div>
+          <div class="workload-grid" id="teamWorkloadGrid"></div>
+        </div>
+      </div>
+
+      <div id="itTicketProcessingScreen" style="display: none;">
+        <button class="btn-back-link" id="itBackToListBtn">← العودة إلى قائمة البلاغات</button>
+        <div class="detail-layout-grid">
+          <div class="detail-main-column">
+            <div class="glass-panel detail-header-card">
+              <div class="detail-header-top">
+                <div>
+                  <span class="detail-ticket-id" id="itDetailTicketId">EHR-2026-00142</span>
+                  <h2 class="detail-title" id="itDetailTitle">توقف طباعة تعريف المرضى الجدد</h2>
+                  <div style="font-size: 0.82rem; color: var(--text-dim); margin-top: 4px;">
+                    المرسل: <strong id="itDetailSender" style="color: #0f172a;">سارة العتيني</strong> (قسم <span
+                      id="itDetailDept">التمريض - الطوارئ</span>)
+                  </div>
+                </div>
+                <div class="detail-badges" id="itDetailBadges"></div>
+              </div>
+
+              <div class="it-control-bar-grid">
+                <div class="control-box">
+                  <label class="meta-label">التصنيف الأساسي (Category)</label>
+                  <select id="itSelectCategory" class="glass-select-sm" style="width: 100%;">
+                    <option value="printers">طابعات و (Printers)</option>
+                    <option value="ehr">الملف الطبي (EHR)</option>
+                    <option value="network">شبكة وتوصيل (Network)</option>
+                    <option value="access">صلاحيات حساب (Access)</option>
+                    <option value="hardware">أجهزة ملحقة (Hardware)</option>
+                  </select>
+                </div>
+
+                <div class="control-box">
+                  <label class="meta-label">الأولوية التقديرية (Priority)</label>
+                  <select id="itSelectPriority" class="glass-select-sm" style="width: 100%;">
+                    <option value="high">حرج (Critical)</option>
+                    <option value="medium">مؤثر (High/Medium)</option>
+                    <option value="low">عادي (Low)</option>
+                  </select>
+                </div>
+
+                <div class="control-box">
+                  <label class="meta-label">إسناد البلاغ إلى (Assign To)</label>
+                  <select id="itSelectAssignee" class="glass-select-sm" style="width: 100%;">
+                    <option value="أحمد محمد">أحمد محمد - الدعم الفني</option>
+                    <option value="محمد علي">محمد علي - الشبكات</option>
+                    <option value="خالد العتيبي">خالد العتيبي - الأنظمة</option>
+                    <option value="غير معين">غير معين</option>
+                  </select>
+                </div>
+
+                <div class="control-box">
+                  <label class="meta-label">تغيير حالة البلاغ (Status)</label>
+                  <select id="itSelectStatus" class="glass-select-sm" style="width: 100%; font-weight: 800;">
+                    <option value="NEW">جديد (NEW)</option>
+                    <option value="RECEIVED">تم الاستلام (RECEIVED)</option>
+                    <option value="IN_PROGRESS">قيد المعالجة (IN_PROGRESS)</option>
+                    <option value="WAITING_FOR_EMPLOYEE">بانتظار إفادة الموظف (WAITING)</option>
+                    <option value="RESOLVED">تم الحل (RESOLVED)</option>
+                    <option value="CLOSED">مغلق (CLOSED)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; text-align: left;">
+                <button class="btn-primary-sm" onclick="saveITTicketChanges()">حفظ التعديلات والإسناد</button>
+              </div>
+            </div>
+
+            <div class="glass-panel form-card" style="padding: 24px; margin-bottom: 24px;">
+              <h3 class="section-subtitle" style="margin-bottom: 14px;">إضافة تحديث / ملاحظة خاصة للفريق</h3>
+              <div class="it-update-type-toggle">
+                <button class="btn-toggle-type active" id="btnTypePublic" onclick="setITUpdateType('public')">تحديث عام
+                  (يظهر للموظف)</button>
+                <button class="btn-toggle-type" id="btnTypeInternal" onclick="setITUpdateType('internal')">ملاحظة داخلية
+                  (فريق IT فقط)</button>
+                <button class="btn-toggle-type" id="btnTypeRequest" onclick="setITUpdateType('request')">طلب إفادة من
+                  الموظف</button>
+              </div>
+
+              <div class="form-group" style="margin-top: 14px; margin-bottom: 14px;">
+                <textarea id="itUpdateTextInput" class="glass-textarea"
+                  placeholder="اكتب التحديث أو الملاحظة الداخلية هنا..." style="min-height: 90px;"></textarea>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button class="btn-submit-glass" style="width: auto; padding: 10px 24px; font-size: 0.9rem;"
+                  onclick="submitITUpdate()">إضافة التحديث</button>
+              </div>
+            </div>
+
+            <div class="glass-panel timeline-card">
+              <h3 class="section-subtitle">سجل العمليات والتدقيق (Audit Log & History)</h3>
+              <div class="timeline-container" id="itAuditTimelineContainer"></div>
+            </div>
+          </div>
+
+          <div class="detail-sidebar-column">
+            <div class="glass-panel info-card" style="border: 2px solid var(--teal-600);">
+              <div class="info-card-header" style="color: var(--teal-600);">إنهاء وتسجيل الحل (Resolution)</div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">عند اكتمال معالجة المشكلة،
+                يجب إدخال تفاصيل الحل المتخذ لإغلاق البلاغ:</p>
+              <button class="btn-submit-glass"
+                style="padding: 12px; font-size: 0.9rem; background: linear-gradient(135deg, #059669, #0d9488);"
+                onclick="openResolutionModal()">تسجيل الحل واعتماد الإغلاق</button>
+            </div>
+
+            <div class="glass-panel info-card">
+              <div class="info-card-header">نص البلاغ الأصلي</div>
+              <p class="description-full-text" id="itDetailDescriptionText"></p>
+              <div id="itDetailAttachmentContainer" style="margin-top: 12px; display: none;">
+                <span class="meta-label">المرفق:</span>
+                <div class="attachment-preview-box" id="itDetailAttachmentBox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+
+    <!-- ==================== PART 4 VIEW: Triage & Prioritization ==================== -->
+    <main class="view-section" id="viewPart4" style="display: none;">
+
+      <div id="triageMainScreen">
+
+        <div class="glass-panel list-toolbar-card" style="margin-bottom: 24px;">
+          <div class="toolbar-header" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+            <div>
+              <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a;">الفرز الدوري وإعادة تحديد الأولويات
+                (Weekly Triage)</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">
+                آخر فرز آلي: <strong id="lastTriageDateText" style="color: var(--teal-600);">9 أغسطس 2026 - 08:00
+                  ص</strong>
+              </p>
+            </div>
+
+            <button class="btn-primary-sm"
+              style="padding: 12px 20px; font-size: 0.95rem; background: linear-gradient(135deg, #0284c7, #0d9488);"
+              onclick="runWeeklyTriageEngine()">
+              بدء تشغيل الفرز الدوري الآن
+            </button>
+          </div>
+        </div>
+
+        <div class="summary-strip">
+          <div class="summary-card glass-panel">
+            <span class="summary-num" id="triageStatTotal">24</span>
+            <span class="summary-lbl">البلاغات المفتوحة</span>
+          </div>
+          <div class="summary-card glass-panel highlight-action">
+            <span class="summary-num color-waiting" id="triageStatEscalated">3</span>
+            <span class="summary-lbl">ارتفعت أولويتها تلقائياً</span>
+          </div>
+          <div class="summary-card glass-panel">
+            <span class="summary-num color-in-progress" id="triageStatOverdue">5</span>
+            <span class="summary-lbl">متأخرة (تجاوزت SLA)</span>
+          </div>
+          <div class="summary-card glass-panel">
+            <span class="summary-num color-closed" id="triageStatUnassigned">2</span>
+            <span class="summary-lbl">غير معينة لمسؤول</span>
+          </div>
+        </div>
+
+        <div class="glass-panel attention-widget-card"
+          style="border-color: var(--accent-amber); background: linear-gradient(135deg, rgba(217,119,6,0.05), rgba(255,255,255,0.95)); margin-bottom: 24px;">
+          <div class="widget-title-row">
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--accent-amber);">بلاغات ارتفعت أولويتها بسبب
+                ضغط التقادم والتأخير</h3>
+              <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">قام النظام برفع أولوية البلاغات
+                القديمة لضمان عدم نسيانها في القائمة</p>
+            </div>
+            <span class="step-pill"
+              style="background: rgba(217,119,6,0.1); border-color: rgba(217,119,6,0.3); color: var(--accent-amber);">تنبيه
+              تقادم (Aging)</span>
+          </div>
+
+          <div class="attention-items-grid" id="escalatedItemsGrid"></div>
+        </div>
+
+        <div class="glass-panel list-toolbar-card">
+          <div class="toolbar-header">
+            <div>
+              <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">قائمة البلاغات المرتبة حسب الأولوية
+                الذكية (Smart Priority Score)</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">يتم الترتيب بناءً على معادلة:
+                (الأثر + التأثير على الخدمة الصحية + ضغط تقادم العمر + حالة SLA)</p>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrapper" style="margin-top: 16px;">
+            <table class="it-complaints-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#الترتيب</th>
+                  <th>رقم البلاغ</th>
+                  <th>عنوان المشكلة</th>
+                  <th>الأولوية</th>
+                  <th>درجة الأولوية (Score)</th>
+                  <th>حالة SLA والتقادم</th>
+                  <th>المسؤول</th>
+                  <th>تعديل الأولوية</th>
+                </tr>
+              </thead>
+              <tbody id="triageTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-panel info-card" style="margin-top: 24px;">
+          <div class="info-card-header">سجل مراجعات الفرز الدوري (Triage Runs Audit Log)</div>
+          <div class="table-responsive-wrapper" style="margin-top: 10px;">
+            <table class="it-complaints-table" style="font-size: 0.82rem;">
+              <thead>
+                <tr>
+                  <th>معرف الفرز</th>
+                  <th>تاريخ الفرز</th>
+                  <th>البلاغات المراجعة</th>
+                  <th>ارتفعت أولويتها</th>
+                  <th>متأخرة</th>
+                  <th>غير معينة</th>
+                  <th>المسؤول</th>
+                </tr>
+              </thead>
+              <tbody id="triageHistoryLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+
+
+      </div>
+
+    </main>
+
+
+    <!-- ==================== PART 5 VIEW: Reports & Analytics ==================== -->
+    <main class="view-section" id="viewPart5" style="display: none;">
+
+      <div class="glass-panel list-toolbar-card" style="margin-bottom: 24px;">
+        <div class="toolbar-header">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a;">التقارير والتحليلات الإدارية (Executive
+              Analytics)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">قياس الأداء، تحليل الاتجاهات،
+              ومتابعة الالتزام بمستوى الخدمة SLA</p>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-primary-sm" style="background: linear-gradient(135deg, #059669, #0d9488);"
+              onclick="openExportReportModal()">
+              تصدير تقرير PDF
+            </button>
+            <button class="btn-secondary-glass" style="padding: 9px 16px; font-size: 0.85rem;"
+              onclick="exportCSVData()">
+              تحميل CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="it-table-controls">
+          <div class="filter-dropdowns-group">
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-dim); align-self: center;">الفترة
+              الزمنية:</span>
+            <select id="reportTimeRange" class="glass-select-sm" style="font-weight: 800; color: var(--primary-700);">
+              <option value="THIS_MONTH" selected>هذا الشهر (أغسطس 2026)</option>
+              <option value="LAST_30_DAYS">آخر 30 يوم</option>
+              <option value="THIS_WEEK">هذا الأسبوع</option>
+              <option value="LAST_QUARTER">الربع الحالي</option>
+            </select>
+
+            <select id="reportDepartmentFilter" class="glass-select-sm">
+              <option value="ALL">جميع الأقسام</option>
+              <option value="التمريض - الطوارئ">الطوارئ</option>
+              <option value="المختبر">المختبر</option>
+              <option value="الصيدلية">الصيدلية</option>
+              <option value="الإدارة">الإدارة</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="reports-kpi-grid">
+        <div class="summary-card glass-panel">
+          <span class="summary-num" id="rptTotalComplaints">247</span>
+          <span class="summary-lbl">إجمالي البلاغات المسجلة</span>
+          <span class="trend-badge trend-up">↑ 12% عن الشهر السابق</span>
+        </div>
+
+        <div class="summary-card glass-panel">
+          <span class="summary-num color-closed" id="rptResolvedComplaints">198</span>
+          <span class="summary-lbl">تم حلها ورصدها</span>
+          <span class="trend-badge trend-up">نسبة إغلاق 80.2%</span>
+        </div>
+
+        <div class="summary-card glass-panel">
+          <span class="summary-num color-in-progress" id="rptActiveComplaints">31</span>
+          <span class="summary-lbl">قيد المعالجة المفتوحة</span>
+          <span class="trend-badge trend-neutral">تراكم مستقر</span>
+        </div>
+
+        <div class="summary-card glass-panel highlight-action">
+          <span class="summary-num color-waiting" id="rptSlaBreached">18</span>
+          <span class="summary-lbl">تجاوزت SLA (تأخير)</span>
+          <span class="trend-badge trend-down">7.2% من الإجمالي</span>
+        </div>
+
+        <div class="summary-card glass-panel">
+          <span class="summary-num" id="rptAvgResolutionTime" style="color: var(--teal-600);">2.4 يوم</span>
+          <span class="summary-lbl">متوسط زمن الحل</span>
+          <span class="trend-badge trend-up">↓ 18% تحسن في السرعة</span>
+        </div>
+
+        <div class="summary-card glass-panel">
+          <span class="summary-num" id="rptSlaCompliance" style="color: var(--accent-emerald);">91%</span>
+          <span class="summary-lbl">التزام بمستوى الخدمة SLA</span>
+          <span class="trend-badge trend-up">↑ 6.4% ارتفاع الالتزام</span>
+        </div>
+      </div>
+
+      <div class="glass-panel attention-widget-card"
+        style="margin-top: 24px; border-color: var(--teal-600); background: linear-gradient(135deg, rgba(13, 148, 136, 0.05), rgba(255, 255, 255, 0.95));">
+        <div class="widget-title-row">
+          <div>
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--teal-600);">التوصيات والتحليل الجذري الذكي (AI
+              & Strategic Insights)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">تحليل آلي لأنماط الأعطال والسبب
+              الجذري لمساعدة الإدارة في اتخاذ القرار</p>
+          </div>
+          <span class="step-pill"
+            style="background: rgba(13, 148, 136, 0.1); border-color: rgba(13, 148, 136, 0.3); color: var(--teal-600);">رؤية
+            إدارية</span>
+        </div>
+
+        <div class="insights-grid">
+          <div class="insight-card-item">
+            <div class="insight-title">تنبيه ارتفاع أعطال الشبكة بالمختبر الطوارئ</div>
+            <div class="insight-desc">لوحظ ارتفاع بنسبة <strong>32%</strong> في مشاكل الشبكة خلال آخر 4 أسابيع في قسمي
+              المختبر والطوارئ.</div>
+            <div class="insight-root-cause">السبب الجذري المحتمل: ضغط حركة البيانات وتلف كابل تحويل البيانات السريع في
+              السويتش الفرعي.</div>
+            <div class="insight-action-recommendation">التوصية الإدارية: توجيه فريق الشبكات لاستبدال الكابل وعمل صيانة
+              وقائية.</div>
+          </div>
+
+          <div class="insight-card-item">
+            <div class="insight-title">تكرار أعطال طابعات المرضى</div>
+            <div class="insight-desc">تكرر عطل طباعة المرضى <strong>23 مرة</strong> في قسم الطوارئ خلال الشهر الحالي.
+            </div>
+            <div class="insight-root-cause">السبب الجذري المحتمل: عدم توائم التعريف الخاص بالترميز مع تحديث الملف الطبي
+              الجديد.</div>
+            <div class="insight-action-recommendation">التوصية الإدارية: تحديث تعريف الطابعات مركزياً وتوفير وحدات
+              احتياطية بالقسم.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reports-charts-grid" style="margin-top: 24px;">
+
+        <div class="glass-panel info-card">
+          <div class="info-card-header">اتجاه البلاغات الواردة مقارنة بالمحلولة (Incoming vs Resolved)</div>
+          <div class="bar-chart-container">
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">الأسبوع 1</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-primary" style="width: 70%;" title="الواردة: 40"></div>
+                <div class="bar-fill fill-teal" style="width: 55%;" title="المحلولة: 31"></div>
+              </div>
+              <div class="chart-bar-values">40 وارد / 31 محلول</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">الأسبوع 2</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-primary" style="width: 90%;" title="الواردة: 55"></div>
+                <div class="bar-fill fill-teal" style="width: 72%;" title="المحلولة: 42"></div>
+              </div>
+              <div class="chart-bar-values">55 وارد / 42 محلول</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">الأسبوع 3</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-primary" style="width: 80%;" title="الواردة: 48"></div>
+                <div class="bar-fill fill-teal" style="width: 85%;" title="المحلولة: 51"></div>
+              </div>
+              <div class="chart-bar-values">48 وارد / 51 محلول</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">الأسبوع 4</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-primary" style="width: 72%;" title="الواردة: 42"></div>
+                <div class="bar-fill fill-teal" style="width: 95%;" title="المحلولة: 57"></div>
+              </div>
+              <div class="chart-bar-values">42 وارد / 57 محلول</div>
+            </div>
+          </div>
+          <div class="chart-legend-row">
+            <span class="legend-item"><span class="legend-dot bg-primary"></span> الواردة</span>
+            <span class="legend-item"><span class="legend-dot bg-teal"></span> المحلولة</span>
+          </div>
+        </div>
+
+        <div class="glass-panel info-card">
+          <div class="info-card-header">توزيع الأعطال حسب التصنيف الأساسي (Category Breakdown)</div>
+          <div class="bar-chart-container">
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">شبكة وتوصيل</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-amber" style="width: 85%;"></div>
+              </div>
+              <div class="chart-bar-values">72 بلاغاً (29%)</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label"> وطابعات</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-teal" style="width: 70%;"></div>
+              </div>
+              <div class="chart-bar-values">61 بلاغاً (25%)</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">الملف الطبي EHR</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-primary" style="width: 62%;"></div>
+              </div>
+              <div class="chart-bar-values">54 بلاغاً (22%)</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">صلاحيات حساب</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-emerald" style="width: 44%;"></div>
+              </div>
+              <div class="chart-bar-values">38 بلاغاً (15%)</div>
+            </div>
+
+            <div class="chart-bar-item">
+              <div class="chart-bar-label">أجهزة وملحقات</div>
+              <div class="chart-bar-track">
+                <div class="bar-fill fill-purple" style="width: 26%;"></div>
+              </div>
+              <div class="chart-bar-values">22 بلاغاً (9%)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel info-card">
+          <div class="info-card-header">البلاغات حسب الأقسام (لكل 100 موظف)</div>
+          <div class="table-responsive-wrapper" style="margin-top: 10px;">
+            <table class="it-complaints-table" style="font-size: 0.82rem;">
+              <thead>
+                <tr>
+                  <th>القسم</th>
+                  <th>عدد البلاغات</th>
+                  <th>معدل البلاغات (لكل 100 موظف)</th>
+                  <th>نسبة الحل</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>التمريض - الطوارئ</strong></td>
+                  <td>68</td>
+                  <td><span class="priority-badge priority-medium">18 / 100</span></td>
+                  <td><span class="priority-badge priority-low">85%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>المختبر</strong></td>
+                  <td>42</td>
+                  <td><span class="priority-badge priority-high">25 / 100</span></td>
+                  <td><span class="priority-badge priority-low">78%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>الصيدلية</strong></td>
+                  <td>31</td>
+                  <td><span class="priority-badge priority-low">11 / 100</span></td>
+                  <td><span class="priority-badge priority-low">92%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>العيادات الخارجية</strong></td>
+                  <td>54</td>
+                  <td><span class="priority-badge priority-medium">14 / 100</span></td>
+                  <td><span class="priority-badge priority-low">88%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>الإدارة العامة</strong></td>
+                  <td>22</td>
+                  <td><span class="priority-badge priority-low">8 / 100</span></td>
+                  <td><span class="priority-badge priority-low">95%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-panel info-card">
+          <div class="info-card-header">التزام SLA ومتوسط الحل حسب الأولوية</div>
+          <div class="table-responsive-wrapper" style="margin-top: 10px;">
+            <table class="it-complaints-table" style="font-size: 0.82rem;">
+              <thead>
+                <tr>
+                  <th>مستوى الأولوية</th>
+                  <th>المستهدف (SLA Target)</th>
+                  <th>متوسط الحل الفعلي</th>
+                  <th>معدل الالتزام</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="priority-badge priority-high">حرج (Critical)</span></td>
+                  <td>4 ساعات</td>
+                  <td>3.2 ساعة</td>
+                  <td><span class="score-badge score-emerald">96%</span></td>
+                </tr>
+                <tr>
+                  <td><span class="priority-badge priority-medium">مؤثر (High)</span></td>
+                  <td>24 ساعة</td>
+                  <td>12 ساعة</td>
+                  <td><span class="score-badge score-emerald">92%</span></td>
+                </tr>
+                <tr>
+                  <td><span class="priority-badge priority-low">متوسط (Medium)</span></td>
+                  <td>3 أيام</td>
+                  <td>2.1 يوم</td>
+                  <td><span class="score-badge score-emerald">90%</span></td>
+                </tr>
+                <tr>
+                  <td><span class="priority-badge priority-low">منخفض (Low)</span></td>
+                  <td>7 أيام</td>
+                  <td>5.4 يوم</td>
+                  <td><span class="score-badge score-emerald">94%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="glass-panel info-card" style="margin-top: 24px;">
+        <div class="info-card-header">مصفوفة أداء وتوزيع أعباء الفريق (Team Performance & Workload Matrix)</div>
+        <div class="table-responsive-wrapper" style="margin-top: 10px;">
+          <table class="it-complaints-table" style="font-size: 0.85rem;">
+            <thead>
+              <tr>
+                <th>المسؤول</th>
+                <th>الدور الفني</th>
+                <th>البلاغات المنجزة</th>
+                <th>متوسط زمن الحل</th>
+                <th>تجاوزات SLA</th>
+                <th>حجم العبء (Workload Share)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>أحمد محمد</strong></td>
+                <td>الدعم الفني والعتاد</td>
+                <td>48 بلاغاً</td>
+                <td>1.8 يوم</td>
+                <td><span style="color: var(--accent-emerald); font-weight: 800;">2 فقط</span></td>
+                <td><span class="table-assignee-tag"
+                    style="background: rgba(2, 132, 199, 0.1); color: var(--primary-700);">32% من الإجمالي</span></td>
+              </tr>
+              <tr>
+                <td><strong>محمد علي</strong></td>
+                <td>الشبكات والاتصالات</td>
+                <td>41 بلاغاً</td>
+                <td>2.1 يوم</td>
+                <td><span style="color: var(--accent-emerald); font-weight: 800;">1 فقط</span></td>
+                <td><span class="table-assignee-tag"
+                    style="background: rgba(13, 148, 136, 0.1); color: var(--teal-600);">24% من الإجمالي</span></td>
+              </tr>
+              <tr>
+                <td><strong>خالد العتيبي</strong></td>
+                <td>إدارة الأنظمة والـ EHR</td>
+                <td>35 بلاغاً</td>
+                <td>3.2 يوم</td>
+                <td><span style="color: var(--accent-amber); font-weight: 800;">5 بلاغات</span></td>
+                <td><span class="table-assignee-tag"
+                    style="background: rgba(217, 119, 6, 0.1); color: var(--accent-amber);">28% من الإجمالي</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--accent-rose);">غير معين</strong></td>
+                <td>في الانتظار / الفرز</td>
+                <td>--</td>
+                <td>--</td>
+                <td><span style="color: var(--accent-rose); font-weight: 800;">10 بلاغات</span></td>
+                <td><span class="table-assignee-tag"
+                    style="background: rgba(225, 29, 72, 0.1); color: var(--accent-rose);">16% من الإجمالي</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- PDF / Executive Report Export Modal -->
+  <div class="modal-overlay" id="exportReportModal">
+    <div class="glass-panel modal-card" style="max-width: 520px; text-align: right;">
+      <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">تصدير تقرير ملخص الصحة
+        الإلكترونية (PDF Summary)</h3>
+      <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 14px;">
+        سيتم إعداد التقرير التنفيذي الشامل وإعداده للتنزيل أو الطباعة.
+      </p>
+
+      <div class="report-preview-box">
+        <div style="font-weight: 800; font-size: 0.95rem; color: #0f172a;">تقرير قسم الصحة الإلكترونية الشهري</div>
+        <div style="font-size: 0.78rem; color: var(--teal-600); font-weight: 700; margin-top: 2px;">الفترة: 1–31 أغسطس
+          2026</div>
+        <hr style="margin: 10px 0; border: none; border-top: 1px dashed #cbd5e1;">
+        <div style="font-size: 0.8rem; color: #334155; line-height: 1.5;">
+          • إجمالي البلاغات: <strong>247</strong> | نسبة الحل: <strong>80.2%</strong><br>
+          • متوسط التزام SLA: <strong>91%</strong> | زمن الحل: <strong>2.4 يوم</strong><br>
+          • أعلى الأعطال تكراراً: <strong>شبكة التوصيل (72) ثم الطابعات (61)</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 16px;">
+        <button class="btn-submit-glass"
+          style="flex: 1; padding: 11px; background: linear-gradient(135deg, #059669, #0d9488);"
+          onclick="triggerPDFDownload()">
+          تنزيل ملف PDF
+        </button>
+        <button class="btn-secondary-glass" onclick="closeExportReportModal()">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Priority Override Modal -->
+  <div class="modal-overlay" id="overridePriorityModal">
+    <div class="glass-panel modal-card" style="max-width: 460px; text-align: right;">
+      <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">تعديل أولوية البلاغ يدويًا
+        (Manual Override)</h3>
+      <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 14px;">
+        يتيح للمدير تعديل الأولوية المقترحة مع تسجيل السبب في سجل التدقيق.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">الأولوية الجديدة</label>
+        <select id="overridePrioritySelect" class="glass-select-sm" style="width: 100%; font-size: 0.9rem;">
+          <option value="high">حرج (Critical)</option>
+          <option value="medium">مؤثر (High/Medium)</option>
+          <option value="low">عادي (Low)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="overrideReasonInput">سبب التعديل اليدوي <span
+            class="required-star">*</span></label>
+        <textarea id="overrideReasonInput" class="glass-textarea"
+          placeholder="مثال: البلاغ مرتبط بعملية جراحية طارئة محددة غداً..." style="min-height: 80px;"
+          required></textarea>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 14px;">
+        <button class="btn-submit-glass" style="flex: 1; padding: 11px;" onclick="submitPriorityOverride()">
+          حفظ الأولوية الجديدة
+        </button>
+        <button class="btn-secondary-glass" onclick="closeOverridePriorityModal()">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resolution Mandatory Modal -->
+  <div class="modal-overlay" id="resolutionModal">
+    <div class="glass-panel modal-card" style="max-width: 500px; text-align: right;">
+      <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">تسجيل الحل النهائي للبلاغ
+      </h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">
+        يرجى كتابة الإجراءات والحلول التفصيلية التي تم اتخاذها لحفظها في القاعدة المعرفية للنظام.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label" for="resolutionNoteInput">وصف الحل المتخذ <span class="required-star">*</span></label>
+        <textarea id="resolutionNoteInput" class="glass-textarea"
+          placeholder="مثال: تم استبدال كابل الشبكة التالف وااختبار الاتصال مع طابعة الطوارئ بنجاح..."
+          required></textarea>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 16px;">
+        <button class="btn-submit-glass"
+          style="flex: 1; padding: 11px; background: linear-gradient(135deg, #059669, #0d9488);"
+          onclick="submitITResolution()">
+          اعتماد الحل والتوجيه للتأكيد
+        </button>
+        <button class="btn-secondary-glass" onclick="closeResolutionModal()">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
